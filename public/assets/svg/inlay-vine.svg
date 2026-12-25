@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Main antique-gold pietra dura stem -->
+  <path
+    data-part="stem"
+    pathLength="1"
+    d="M12 96 C46 72, 74 44, 114 58 C148 70, 166 90, 198 62 C228 36, 260 32, 294 56 C318 72, 336 60, 348 44"
+    stroke="#A8843F"
+    stroke-width="1.35"
+  />
+  <!-- Secondary curling tendrils -->
+  <path data-part="tendril" pathLength="1" d="M62 66 C56 46, 68 30, 82 28" stroke="#A8843F" stroke-width="0.95" />
+  <path data-part="tendril" pathLength="1" d="M138 66 C142 44, 158 30, 174 34" stroke="#A8843F" stroke-width="0.95" />
+  <path data-part="tendril" pathLength="1" d="M226 42 C218 24, 232 14, 246 18" stroke="#A8843F" stroke-width="0.95" />
+  <path data-part="tendril" pathLength="1" d="M286 52 C292 32, 306 20, 322 24" stroke="#A8843F" stroke-width="0.95" />
+
+  <!-- Jade leaves -->
+  <g data-part="leaves" stroke="#5A837B" stroke-width="1.1" fill="#A9C4BC" fill-opacity="0.28">
+    <path pathLength="1" d="M38 80 C28 66, 36 52, 50 56 C52 68, 46 76, 38 80 Z" />
+    <path pathLength="1" d="M92 54 C98 40, 112 36, 118 46 C110 54, 100 58, 92 54 Z" />
+    <path pathLength="1" d="M156 76 C168 88, 166 104, 152 102 C146 92, 150 82, 156 76 Z" />
+    <path pathLength="1" d="M188 68 C194 52, 208 46, 214 58 C206 66, 196 70, 188 68 Z" />
+    <path pathLength="1" d="M254 40 C262 56, 256 70, 242 66 C240 54, 246 46, 254 40 Z" />
+    <path pathLength="1" d="M310 64 C320 78, 314 92, 300 88 C298 76, 304 68, 310 64 Z" />
+  </g>
+
+  <!-- 8 distinct lotus-pink pietra dura blossoms (individually animatable) -->
+  <g data-part="blossom-1" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.34">
+    <path pathLength="1" d="M28 96 C22 86, 28 76, 36 82 C44 76, 50 86, 44 96 C38 102, 34 102, 28 96 Z" />
+    <circle cx="36" cy="91" r="2.2" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-2" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.34">
+    <path pathLength="1" d="M74 28 C70 18, 80 12, 84 20 C90 12, 98 18, 92 28 C86 35, 80 35, 74 28 Z" />
+    <circle cx="83" cy="25" r="2.2" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-3" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.3">
+    <path pathLength="1" d="M114 68 C108 60, 114 52, 122 57 C128 50, 136 58, 130 68 C124 74, 119 74, 114 68 Z" />
+    <circle cx="122" cy="64" r="2" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-4" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.38">
+    <path pathLength="1" d="M168 32 C164 20, 174 14, 180 24 C186 14, 196 22, 190 34 C184 40, 174 40, 168 32 Z" />
+    <circle cx="180" cy="29" r="2.4" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-5" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.3">
+    <path pathLength="1" d="M204 82 C198 72, 206 64, 214 71 C222 64, 228 74, 222 82 C216 88, 210 88, 204 82 Z" />
+    <circle cx="213" cy="78" r="2.1" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-6" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.38">
+    <path pathLength="1" d="M238 20 C234 10, 244 4, 250 14 C256 4, 266 12, 260 22 C254 28, 244 28, 238 20 Z" />
+    <circle cx="249" cy="18" r="2.3" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-7" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.34">
+    <path pathLength="1" d="M278 62 C272 52, 280 44, 288 51 C294 44, 304 52, 298 62 C292 68, 284 68, 278 62 Z" />
+    <circle cx="288" cy="58" r="2.1" fill="#A8843F" stroke="none" />
+  </g>
+  <g data-part="blossom-8" stroke="#A8843F" stroke-width="0.9" fill="#D9929B" fill-opacity="0.36">
+    <path pathLength="1" d="M318 28 C312 18, 322 12, 328 20 C334 12, 344 20, 338 30 C332 36, 324 36, 318 28 Z" />
+    <circle cx="328" cy="25" r="2.2" fill="#A8843F" stroke="none" />
+  </g>
+</svg>

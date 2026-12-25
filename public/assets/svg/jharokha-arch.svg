@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer multi-cusped Mughal jharokha arch (7-lobed ogee crown) -->
+  <path
+    data-part="arch-outer"
+    pathLength="1"
+    d="M28 424 L28 198
+       C28 176, 42 162, 60 156
+       C54 136, 66 116, 86 112
+       C88 88, 108 72, 130 74
+       C138 52, 158 36, 180 20
+       C202 36, 222 52, 230 74
+       C252 72, 272 88, 274 112
+       C294 116, 306 136, 300 156
+       C318 162, 332 176, 332 198
+       L332 424"
+    stroke="#A8843F"
+    stroke-width="1.35"
+  />
+  <!-- Inner jade inlaid hairline echo -->
+  <path
+    data-part="arch-inner"
+    pathLength="1"
+    d="M38 424 L38 202
+       C38 184, 50 172, 68 166
+       C63 148, 74 128, 94 124
+       C97 102, 114 86, 135 87
+       C144 66, 162 49, 180 34
+       C198 49, 216 66, 225 87
+       C246 86, 263 102, 266 124
+       C286 128, 297 148, 292 166
+       C310 172, 322 184, 322 202
+       L322 424"
+    stroke="#A9C4BC"
+    stroke-width="1"
+  />
+  <!-- Apex diamond finial -->
+  <path data-part="finial" pathLength="1" d="M180 6 L185 13 L180 20 L175 13 Z" stroke="#A8843F" stroke-width="1.1" />
+</svg>

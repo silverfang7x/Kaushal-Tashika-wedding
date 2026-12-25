@@ -1,0 +1,295 @@
+/* =====================================================================
+   SCENES S4 (BRIDE & GROOM TURNING SCREEN) & S5 (JAIMALA GARLANDS)
+   ===================================================================== */
+
+/* Shared 9:16 aspect-ratio plate system with container query sizing */
+.plate-9-16 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.plate-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---- S4 BRIDE & GROOM (two stacked 9:16 marble garden arches) ---- */
+.s4-arches-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: #f7f2e7;
+}
+
+.s4-arch-plate {
+  text-align: center;
+}
+
+/* Plain arch sky safe box: clear of spandrels, pillars, trees, swans & peacock */
+.s4-safe-box {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 20%;
+  bottom: 42%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  text-align: center;
+  overflow: visible;
+}
+
+.s4-role {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: max(15px, 4.1cqw);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1f4a48;
+  line-height: 1.2;
+}
+
+.s4-name {
+  font-family: 'Rozha One', Georgia, serif;
+  font-weight: 400;
+  font-size: max(26px, 9.2cqw);
+  line-height: 1.12;
+  padding: 0.04em 0.12em 0.06em;
+  color: #1f4a48;
+  overflow: visible;
+}
+
+.s4-line {
+  font-family: var(--font-body);
+  font-size: max(15px, 3.8cqw);
+  font-weight: 400;
+  line-height: 1.44;
+  color: #1f4a48;
+  text-wrap: balance;
+}
+
+.s4-family-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqw;
+  margin-top: 2cqw;
+}
+
+.s4-relation {
+  font-family: var(--font-body);
+  font-size: max(13px, 3.3cqw);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #9a7835;
+  line-height: 1.25;
+}
+
+.s4-elders {
+  font-family: var(--font-body);
+  font-size: clamp(13.5px, 3.45cqw, 15.5px);
+  font-weight: 400;
+  line-height: 1.44;
+  color: #1f4a48;
+  text-align: center;
+}
+
+.s4-nowrap {
+  white-space: nowrap;
+}
+
+.s4-ganesh-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2.6cqw;
+  opacity: 0.84;
+}
+
+.s4-ganesh-hairline {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a8843f, transparent);
+}
+
+.s4-ganesh-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+/* ---- S5 JAIMALA (sticky 130svh) ---- */
+.s5-track {
+  position: relative;
+  width: 100%;
+  height: 210svh;
+}
+
+.s5-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px clamp(20px, 6vw, 32px);
+  text-align: center;
+}
+
+.s5-garland-stage {
+  position: relative;
+  width: min(100%, 340px);
+  height: 230px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.s5-garland {
+  width: 58%;
+  height: auto;
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+}
+
+.s5-garland--rose {
+  left: -18px;
+}
+
+.s5-garland--jasmine {
+  right: -18px;
+}
+
+.s5-union-knot {
+  position: absolute;
+  top: 194px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: 1px solid var(--gold);
+  background: var(--marble);
+  transform: rotate(45deg);
+  opacity: 0;
+  z-index: 3;
+}
+
+.s5-loose-petals {
+  position: absolute;
+  top: 196px;
+  left: 0;
+  right: 0;
+  height: 180px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.s5-loose-petal {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.s5-loose-petal.is-rose {
+  background: var(--lotus);
+}
+
+.s5-loose-petal.is-jasmine {
+  background: var(--marble);
+  border: 1px solid var(--jade);
+}
+
+.s5-kalash-trio {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+
+.s5-kalash-img {
+  width: 118px;
+  height: auto;
+  display: block;
+}
+
+.s5-lamp-img {
+  width: 52px;
+  height: auto;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.s5-lamp-img--right {
+  transform: scaleX(-1);
+}
+
+.s5-copy-wrap {
+  position: relative;
+  z-index: 4;
+  max-width: 296px;
+  margin-top: 20px;
+  will-change: transform, opacity;
+}
+
+.s5-invitation-text {
+  font-family: var(--font-body);
+  font-size: 1.03rem;
+  font-weight: 400;
+  line-height: 1.76;
+  color: #1f4a48;
+  text-wrap: balance;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .s4-track,
+  .s5-track {
+    height: auto;
+  }
+
+  .s4-sticky,
+  .s5-sticky {
+    position: relative;
+    height: auto;
+    min-height: 85svh;
+    padding: 56px 20px;
+  }
+
+  .s4-panels-stage {
+    position: relative;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .s4-panel {
+    position: relative;
+    padding: 0;
+  }
+}

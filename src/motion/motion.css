@@ -1,0 +1,357 @@
+/* =====================================================================
+   MOTION ENGINE STYLES (GPU-only: transform, opacity, mask-position)
+   ===================================================================== */
+
+@property --ink-pos {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 120%;
+}
+
+.invitation-shell--engine {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--phone-max);
+  min-height: 100svh;
+  background-color: var(--sky-dawn-top);
+  box-shadow:
+    0 0 0 1px rgba(168, 132, 63, 0.22),
+    0 24px 80px rgba(12, 31, 30, 0.5);
+  overflow-x: clip;
+}
+
+/* Fixed four-sky stack confined cleanly to the centred phone column */
+.sky-backdrop {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--phone-max));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.sky-layer--dawn {
+  background: linear-gradient(180deg, var(--sky-dawn-top) 0%, var(--sky-dawn-bottom) 100%);
+  opacity: 1;
+}
+
+.sky-layer--gold {
+  background: linear-gradient(180deg, #f2e2cb 0%, var(--sky-gold) 52%, #ebd3b2 100%);
+  opacity: 0;
+}
+
+.sky-layer--dusk {
+  background: linear-gradient(180deg, var(--sky-dusk-top) 0%, #6d7076 48%, var(--sky-dusk-bottom) 100%);
+  opacity: 0;
+}
+
+.sky-layer--moonlight {
+  background: linear-gradient(180deg, #1b3d42 0%, var(--sky-moonlight) 55%, #0c2327 100%);
+  opacity: 0;
+}
+
+/* Symmetrical floating pietra dura SVG scroll vines on BOTH left & right edges */
+.gutter-vine {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  pointer-events: none;
+  z-index: 16;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 2px rgba(247, 242, 231, 0.7));
+}
+
+.gutter-vine--left {
+  left: calc(max(0px, 50% - var(--phone-max) / 2) + 4px);
+}
+
+.gutter-vine--right {
+  right: calc(max(0px, 50% - var(--phone-max) / 2) + 4px);
+  transform: scaleX(-1);
+}
+
+.gutter-vine > svg:first-child {
+  width: 22px;
+  height: 100%;
+  display: block;
+}
+
+.gutter-blossom {
+  position: absolute;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Canvas PetalField strictly BEHIND content text (max 12 petals) */
+.petal-field {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--phone-max));
+  height: 100svh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Full-width content flow with zero uneven gutter margins */
+.engine-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.engine-content > * {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Shared seamless melting vertical edge bridges between EVERY slide */
+.scene-blend-top {
+  position: relative;
+}
+
+.melt-both,
+.melt-top,
+.melt-bottom {
+  position: relative;
+}
+
+.melt-both::before,
+.melt-top::before,
+.melt-both::after,
+.melt-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.melt-both::before,
+.melt-top::before {
+  top: 0;
+  background: linear-gradient(180deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
+.melt-both::after,
+.melt-bottom::after {
+  bottom: 0;
+  background: linear-gradient(0deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
+/* Display numerals & headings: Cormorant Garamond 600, lining tabular numerals */
+.s1-date,
+.s1-amp,
+.s4-role,
+.s6-day-num,
+.s6-month-year,
+.s6-lotus-digit,
+.s6-cal-btn,
+.s7-heading,
+.s7-event-time,
+.s7-event-title,
+.s8-eyebrow,
+.s8-venue-name,
+.s8-maps-btn,
+.s9-heading,
+.s10-heading,
+.s11-heading,
+.s11-date,
+.s11-replay-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Scene shells — NO hard edges; subtle overlapping mist cushions */
+.harness-scene {
+  position: relative;
+  min-height: 96svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(56px, 9svh, 88px) clamp(20px, 6vw, 30px);
+  text-align: center;
+  margin-top: -12svh;
+}
+
+.harness-scene:first-child {
+  margin-top: 0;
+  min-height: 100svh;
+}
+
+/* Tone contrast guarantees */
+.tone-light {
+  color: var(--pool);
+}
+
+.tone-dark {
+  color: var(--marble);
+}
+
+/* PinnedScene wrapper — pure CSS sticky track so phones never jump */
+.pinned-track {
+  position: relative;
+  width: 100%;
+}
+
+.pinned-scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(48px, 8svh, 76px) clamp(20px, 6vw, 30px);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinned-scene {
+    position: relative;
+    height: auto;
+    min-height: 92svh;
+  }
+}
+
+/* Parallax layer */
+.motion-layer {
+  will-change: transform;
+}
+
+/* InkReveal mask sweep — fully opaque across 100% width once --ink-pos hits 0% */
+.ink-reveal {
+  -webkit-mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 calc(100% - var(--ink-pos, 0%)),
+      transparent calc(100% - var(--ink-pos, 0%) + 18%));
+  mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 calc(100% - var(--ink-pos, 0%)),
+      transparent calc(100% - var(--ink-pos, 0%) + 18%));
+  will-change: mask-image, -webkit-mask-image;
+}
+
+/* Swinger */
+.swinger {
+  transform-origin: top center;
+  will-change: transform;
+  display: inline-flex;
+  justify-content: center;
+}
+
+/* Minimal placeholder geometry proving motion language cleanly */
+.ph-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  margin-bottom: 12px;
+}
+
+.ph-script {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 13.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.ph-sanskrit {
+  font-family: var(--font-sanskrit);
+  font-size: clamp(1rem, 4.2vw, 1.12rem);
+  line-height: 1.85;
+}
+
+.ph-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.68;
+  max-width: 280px;
+}
+
+.ph-rule {
+  width: 210px;
+  height: 22px;
+  margin: 18px auto;
+}
+
+.ph-arch {
+  width: min(100%, 248px);
+  height: auto;
+  margin: 12px auto 0;
+  opacity: 0.9;
+}
+
+.ph-bell-string {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ph-bell-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(168, 132, 63, 0.2), var(--gold));
+}
+
+.ph-bell-gem {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  margin-top: 2px;
+}
+
+.ph-mist-overlap {
+  position: absolute;
+  left: -28px;
+  right: 0;
+  bottom: 0;
+  height: 20svh;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(247, 242, 231, 0.16) 100%);
+}
+
+/* Reduced motion: every scene still, crisp, and complete */
+@media (prefers-reduced-motion: reduce) {
+  .ink-reveal {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .sky-layer--gold,
+  .sky-layer--dusk,
+  .sky-layer--moonlight {
+    display: none;
+  }
+
+  .tone-dark {
+    color: var(--pool);
+  }
+}

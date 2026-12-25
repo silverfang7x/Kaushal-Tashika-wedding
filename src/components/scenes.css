@@ -1,0 +1,741 @@
+/* =====================================================================
+   SCENES S1 (DAWN HERO), S2 (INVOCATION), S3 (GREETING)
+   GPU-only transforms, opacity, mask-position, stroke-dashoffset.
+   ===================================================================== */
+
+/* ---- S1 HERO (sticky 160svh track, full width flush left: 0) ---- */
+.s1-track {
+  position: relative;
+  width: 100%;
+  height: 160svh;
+  margin-left: 0;
+}
+
+.s1-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f7f2e7 0%, #f2e4d8 52%, #e9d5cb 100%);
+}
+
+.s1-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Taj Mahal (40px travel, grows 1 -> 1.12 at 40-75%) */
+.s1-taj {
+  bottom: 24%;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.s1-taj-img {
+  width: 112%;
+  max-width: none;
+  height: auto;
+  display: block;
+  opacity: 0.92;
+  mix-blend-mode: multiply;
+  transform-origin: center bottom;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 84%, transparent 100%);
+}
+
+/* Two drifting mist ribbons */
+.s1-mist {
+  height: 16svh;
+  z-index: 2;
+  opacity: 0.72;
+}
+
+.s1-mist--a {
+  bottom: 30%;
+  left: -18%;
+  right: -18%;
+  background: radial-gradient(ellipse 65% 75% at 45% 60%, rgba(247, 242, 231, 0.92), transparent 72%);
+}
+
+.s1-mist--b {
+  bottom: 22%;
+  left: -18%;
+  right: -18%;
+  background: radial-gradient(ellipse 70% 65% at 62% 50%, rgba(233, 213, 203, 0.78), transparent 74%);
+}
+
+/* Birds crossing right -> left (0-40%) */
+.s1-birds {
+  position: absolute;
+  top: 17%;
+  right: -8%;
+  display: flex;
+  gap: 14px;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.s1-bird--1 {
+  width: 22px;
+  transform: translateY(-6px);
+}
+
+.s1-bird--2 {
+  width: 16px;
+  transform: translateY(8px);
+  opacity: 0.78;
+}
+
+.s1-bird--3 {
+  width: 13px;
+  transform: translateY(-14px);
+  opacity: 0.62;
+}
+
+/* Far trees (80px travel) */
+.s1-trees {
+  bottom: 24%;
+  z-index: 3;
+}
+
+.s1-trees img {
+  width: 108%;
+  margin-left: -4%;
+  height: auto;
+  display: block;
+  opacity: 0.78;
+}
+
+/* Reflecting pond (180px travel) with idle shimmer, swans & lotus bob */
+.s1-pond {
+  bottom: 0;
+  height: 29svh;
+  z-index: 4;
+  background: linear-gradient(180deg,
+      rgba(169, 196, 188, 0.42) 0%,
+      rgba(31, 74, 72, 0.88) 38%,
+      #163634 100%);
+  overflow: hidden;
+}
+
+.s1-water-shimmer {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg,
+      rgba(247, 242, 231, 0.08) 0px,
+      rgba(247, 242, 231, 0.08) 2px,
+      transparent 2px,
+      transparent 14px);
+  animation: pond-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes pond-shimmer {
+
+  0%,
+  100% {
+    transform: translateX(-8px);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translateX(8px);
+    opacity: 0.82;
+  }
+}
+
+.s1-swans {
+  position: absolute;
+  bottom: 36%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: swans-glide 9s ease-in-out infinite;
+}
+
+.hero-swan-img {
+  width: 62px;
+  height: auto;
+  display: block;
+}
+
+.hero-swan-img--flip {
+  transform: scaleX(-1) scale(0.86) translateY(3px);
+}
+
+@keyframes swans-glide {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateX(-14px);
+  }
+
+  50% {
+    transform: translateX(-50%) translateX(14px);
+  }
+}
+
+.s1-lotus-img {
+  position: absolute;
+  width: 48px;
+  height: auto;
+  animation: lotus-bob 4.4s ease-in-out infinite;
+}
+
+.s1-lotus-img--l {
+  left: 10%;
+  bottom: 18%;
+}
+
+.s1-lotus-img--r {
+  right: 10%;
+  bottom: 22%;
+  animation-delay: -2s;
+}
+
+@keyframes lotus-bob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Flowering trees & peacocks on BOTH sides (replacing pavilion) */
+.s1-chhatri-wrap.s1-flanks {
+  left: 0;
+  right: 0;
+  bottom: 20%;
+  width: 100%;
+  height: 220px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.s1-side-tree {
+  position: absolute;
+  bottom: 18px;
+  width: 122px;
+  height: auto;
+  display: block;
+}
+
+.s1-side-tree--l {
+  left: -24px;
+}
+
+.s1-side-tree--r {
+  right: -24px;
+  transform: scaleX(-1);
+}
+
+.s1-side-peacock {
+  position: absolute;
+  bottom: 6px;
+  width: 84px;
+  height: auto;
+  display: block;
+}
+
+.s1-side-peacock--l {
+  left: 12px;
+}
+
+.s1-side-peacock--r {
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+/* Foreground garden bank (260px travel) */
+.s1-flowers {
+  bottom: -16px;
+  z-index: 6;
+}
+
+.s1-flowers img {
+  width: 108%;
+  margin-left: -4%;
+  height: auto;
+  display: block;
+}
+
+/* Typography overlay (upper open sky) */
+.s1-title-block {
+  position: relative;
+  z-index: 7;
+  width: 100%;
+  padding: clamp(58px, 10svh, 96px) clamp(24px, 7vw, 34px) 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.s1-v1 {
+  font-family: var(--font-sanskrit);
+  font-size: clamp(0.96rem, 4.1vw, 1.1rem);
+  color: var(--pool);
+  letter-spacing: 0.03em;
+  margin-bottom: clamp(14px, 2.4svh, 24px);
+  opacity: 0;
+}
+
+.s1-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.06;
+  overflow: visible;
+}
+
+.s1-name {
+  font-family: 'Rozha One', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 12.6vw, 3.6rem);
+  line-height: 1.12;
+  padding: 0.06em 0.14em 0.08em;
+  color: var(--pool);
+  letter-spacing: 0.01em;
+  overflow: visible;
+}
+
+.s1-amp-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px 10px;
+}
+
+.s1-amp {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5.8vw, 1.9rem);
+  color: var(--gold);
+  line-height: 1;
+  opacity: 0;
+}
+
+.s1-amp-glint {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  background: linear-gradient(105deg, transparent, rgba(255, 250, 234, 0.95), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.s1-date {
+  margin-top: clamp(14px, 2.2svh, 22px);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.06rem, 4.2vw, 1.24rem);
+  letter-spacing: 0.09em;
+  color: var(--pool);
+  opacity: 0;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 142px;
+  transform: translateX(-50%);
+  z-index: 8;
+  margin-top: 0;
+}
+
+.hero-scroll-cue span {
+  color: var(--marble);
+  text-shadow: 0 1px 10px rgba(16, 46, 51, 0.8);
+}
+
+/* 75–100%: Rising mist band becoming S2 ground */
+.s1-rising-mist {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+      rgba(247, 242, 231, 0.72) 0%,
+      #f7f2e7 36%,
+      #f2e5da 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ---- Shared gentle canopy sway for S2 & S3 ---- */
+@keyframes artCanopySway {
+
+  0%,
+  100% {
+    transform: rotate(-1deg) translateX(-2px);
+  }
+
+  50% {
+    transform: rotate(1deg) translateX(2px);
+  }
+}
+
+.art-canopy-sway {
+  transform-origin: top center;
+  animation: artCanopySway 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.art-canopy-sway--alt {
+  animation-duration: 7.6s;
+  animation-delay: -2.4s;
+}
+
+/* ---- S2 INVOCATION (reuses ornate rose-and-lotus pavilion arch background) ---- */
+.s2-track {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background-color: #f7f2e7;
+}
+
+.s2-pavilion-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f7f2e7;
+}
+
+.s2-pavilion-safe {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 28%;
+  bottom: 20%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.s2-sticky {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 0 0 8px;
+  background-color: #f7f2e7;
+}
+
+.s2-canopy-wrap,
+.s3-canopy-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.s2-canopy-img,
+.s3-canopy-img {
+  width: 104%;
+  max-width: none;
+  margin-left: -2%;
+  height: auto;
+  display: block;
+}
+
+/* Auto-growing arch frame: text sits in the same grid cell so arch stretches to fit */
+.s2-arch-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(calc(100% - 24px), 368px);
+  min-height: 430px;
+  margin: -18px auto 0;
+  z-index: 3;
+}
+
+.s2-arch-img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.s2-verses {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 27% calc(16% + 16px) 22%;
+  gap: 10px;
+  text-align: center;
+}
+
+.s2-ganesha {
+  width: 68px;
+  height: auto;
+  display: block;
+  margin-bottom: 4px;
+  pointer-events: none;
+}
+
+.s2-verse-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.s2-lamp {
+  position: absolute;
+  width: 120px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 231, 196, 0.92) 0%, rgba(217, 146, 155, 0.25) 48%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.s2-verse-line {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sanskrit);
+  font-size: clamp(17px, 5vw, 22px);
+  line-height: 1.7;
+  color: #1f4a48;
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+.s2-diyas-base {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 5.5%;
+  z-index: 4;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.s2-diyas-row-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes s2FlameFlicker {
+
+  0%,
+  100% {
+    opacity: 0.96;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.88;
+  }
+}
+
+.s2-flame-flicker {
+  animation: s2FlameFlicker 2.6s ease-in-out infinite;
+}
+
+.s2-lotus-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: -10px;
+  z-index: 4;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.s2-lotus-band,
+.s3-lotus-band {
+  width: 100%;
+  height: auto;
+  display: block;
+  will-change: transform;
+}
+
+/* ---- S3 GREETING (warm ivory, canopy + side vines + parting marigolds + overlapping lotus band) ---- */
+.s3-scene {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  overflow: visible;
+  text-align: center;
+  background-color: #f7f2e7;
+  z-index: 5;
+}
+
+.s3-vine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background-image: url('/art/vertical-vine.webp');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: top center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.s3-vine--left {
+  left: 0;
+}
+
+.s3-vine--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.s3-marigold-img {
+  position: absolute;
+  top: 32%;
+  width: 24px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+.s3-marigold-img--left {
+  left: 26px;
+}
+
+.s3-marigold-img--right {
+  right: 26px;
+  transform: scaleX(-1);
+}
+
+.s3-inner {
+  position: relative;
+  z-index: 4;
+  max-width: min(100%, 308px);
+  padding: 0 60px 36px;
+  margin-top: -12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.s3-kalash {
+  width: 92px;
+  height: auto;
+  display: block;
+  margin-top: 6px;
+  pointer-events: none;
+}
+
+.s3-lotus-inlay {
+  width: 32px;
+  height: 32px;
+  will-change: transform, opacity;
+}
+
+.s3-salutation {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #1f4a48;
+  line-height: 1.5;
+}
+
+.s3-rule {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.s3-blessing {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: #1f4a48;
+  line-height: 1.72;
+  text-wrap: balance;
+}
+
+.s3-lotus-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: -4px;
+  margin-bottom: -48px;
+  z-index: 6;
+  pointer-events: none;
+  line-height: 0;
+}
+
+/* Reduced motion: every layer still, clear, complete */
+@media (prefers-reduced-motion: reduce) {
+
+  .s1-track,
+  .s2-track {
+    height: auto;
+  }
+
+  .s1-sticky,
+  .s2-sticky {
+    position: relative;
+    height: auto;
+  }
+
+  .s1-water-shimmer,
+  .s1-swans,
+  .s1-lotus-bob,
+  .hero-peacock-head,
+  .art-canopy-sway {
+    animation: none;
+  }
+
+  .s1-v1,
+  .s1-amp,
+  .s1-date,
+  .s2-verse-line {
+    opacity: 1;
+  }
+}

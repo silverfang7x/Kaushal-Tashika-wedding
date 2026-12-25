@@ -1,0 +1,606 @@
+/* =====================================================================
+   SCENE 0: OPENING GATE (Stitch 1a — Circular Marble Seal)
+   ===================================================================== */
+
+.gate-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--phone-max));
+  height: 100svh;
+  z-index: 40;
+  overflow: hidden;
+  background-color: var(--marble);
+}
+
+.gate-hitarea {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gate-hitarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+/* Layer 1: Warm dawn light glowing behind the marble doors */
+.gate-dawn-back {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 44%, #fffaf0 0%, #f7f2e7 46%, #e9d5cb 100%);
+  z-index: 0;
+}
+
+/* Layer 2: 3D Door Chamber */
+.gate-doors-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1150px;
+  display: flex;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.gate-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  background-color: var(--marble);
+}
+
+.gate-door--left {
+  transform-origin: left center;
+}
+
+.gate-door--right {
+  transform-origin: right center;
+}
+
+.gate-door img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.gate-door--left img {
+  object-position: right center;
+}
+
+.gate-door--right img {
+  object-position: left center;
+}
+
+/* Diagonal gold inlay sheen every 7s */
+.gate-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg,
+      transparent 34%,
+      rgba(247, 242, 231, 0.42) 48%,
+      rgba(168, 132, 63, 0.16) 52%,
+      transparent 66%);
+  transform: translateX(-140%);
+  animation: gate-gold-sheen 7s ease-in-out infinite;
+}
+
+@keyframes gate-gold-sheen {
+
+  0%,
+  72% {
+    transform: translateX(-140%);
+  }
+
+  96%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+.gate-door-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 46, 51, 0.72), rgba(16, 46, 51, 0.3));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-door--right .gate-door-shade {
+  background: linear-gradient(270deg, rgba(16, 46, 51, 0.72), rgba(16, 46, 51, 0.3));
+}
+
+/* Subtle vertical centre door-seam crease shadow so doors feel heavy & three-dimensional */
+.gate-seam-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(31, 48, 46, 0) 0%,
+    rgba(31, 48, 46, 0.22) 48%,
+    rgba(22, 38, 36, 0.34) 50%,
+    rgba(31, 48, 46, 0.22) 52%,
+    rgba(31, 48, 46, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Whisper-subtle pulsing warm dawn-gold glow along the closed seam */
+.gate-seam-idle-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 246, 214, 0) 0%,
+    rgba(255, 246, 214, 0.55) 50%,
+    rgba(255, 246, 214, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  animation: seam-warm-pulse 4.2s ease-in-out infinite;
+}
+
+@keyframes seam-warm-pulse {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.68; }
+}
+
+/* Vertical dawn seam light beam at t=0.4s */
+.gate-seam-light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #fffdf5 50%, transparent);
+  box-shadow: 0 0 28px 10px rgba(247, 242, 231, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Full flood of warm light at t=1.2s */
+.gate-light-flood {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, #fffdf6 0%, rgba(247, 242, 231, 0.9) 55%, rgba(233, 213, 203, 0.75) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 6 idle drifting dust motes */
+.gate-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.gate-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(247, 242, 231, 0.85);
+  box-shadow: 0 0 6px rgba(168, 132, 63, 0.45);
+  animation: mote-drift 9s ease-in-out infinite;
+}
+
+.gate-mote--0 {
+  left: 18%;
+  top: 32%;
+  animation-delay: 0s;
+  animation-duration: 10s;
+}
+
+.gate-mote--1 {
+  left: 78%;
+  top: 26%;
+  animation-delay: -2s;
+  animation-duration: 11s;
+}
+
+.gate-mote--2 {
+  left: 32%;
+  top: 58%;
+  animation-delay: -4s;
+  animation-duration: 8.5s;
+}
+
+.gate-mote--3 {
+  left: 68%;
+  top: 64%;
+  animation-delay: -1.5s;
+  animation-duration: 9.5s;
+}
+
+.gate-mote--4 {
+  left: 50%;
+  top: 40%;
+  animation-delay: -5s;
+  animation-duration: 12s;
+}
+
+.gate-mote--5 {
+  left: 24%;
+  top: 76%;
+  animation-delay: -3.2s;
+  animation-duration: 10.5s;
+}
+
+@keyframes mote-drift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: translate3d(8px, -18px, 0);
+    opacity: 0.82;
+  }
+}
+
+/* 20-petal outward burst canvas */
+.gate-burst-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* Layer 3, 4, 5: Scalloped arch frame + Hanging jasmine + Two brass bells */
+.gate-arch-wrap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 48%;
+  pointer-events: none;
+  z-index: 8;
+  will-change: transform, opacity;
+}
+
+.gate-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gate-jasmine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gate-bell {
+  position: absolute;
+  top: 24px;
+  width: 30px;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.gate-bell svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(16, 46, 51, 0.16));
+}
+
+.gate-bell--left {
+  left: 32%;
+}
+
+.gate-bell--right {
+  right: 32%;
+}
+
+/* Layer 6: Circular Marble Medallion (Stitch 1a) — low-centre */
+.gate-medallion-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(56px, 11svh, 96px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.gate-ripple-ring {
+  position: absolute;
+  width: clamp(182px, 48vw, 200px);
+  height: clamp(182px, 48vw, 200px);
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 24px rgba(168, 132, 63, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-medallion {
+  position: relative;
+  width: clamp(178px, 47vw, 196px);
+  height: clamp(178px, 47vw, 196px);
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 40% 34%, #fcf9f2 0%, #f6f1e5 58%, #f2ebdc 100%);
+  border: 1px solid rgba(168, 132, 63, 0.62);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 5px rgba(138, 112, 72, 0.14),
+    0 10px 26px rgba(31, 48, 46, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  gap: 5px;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.gate-medallion-vein {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.gate-medallion-ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 132, 63, 0.55);
+  pointer-events: none;
+}
+
+.gate-medallion-names-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-top: 2px;
+}
+
+.gate-medallion-name {
+  font-family: var(--font-script);
+  font-size: clamp(1.86rem, 7.6vw, 2.12rem);
+  line-height: 0.98;
+  color: #1f4a48;
+}
+
+.gate-medallion-name:last-child {
+  margin-top: 6px;
+}
+
+.gate-medallion-amp {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #a8843f;
+  margin: 0 0 2px;
+}
+
+.gate-medallion-rule-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.gate-medallion-rule {
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 132, 63, 0.78), transparent);
+}
+
+.gate-medallion-diamond {
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(168, 132, 63, 0.82);
+  transform: rotate(45deg);
+}
+
+.gate-medallion-tap {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: #8f6d2e;
+  letter-spacing: 0.05em;
+  min-height: 20px;
+}
+
+/* Antique-gold blossom loader */
+.gate-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(247, 242, 231, 0.92);
+  z-index: 20;
+}
+
+.gate-loader svg {
+  width: 40px;
+  height: 40px;
+  animation: blossom-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes blossom-pulse {
+
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Round brass mute button top-right inside safe area */
+.brass-mute-btn {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, calc(50% - var(--phone-max) / 2 + 14px + env(safe-area-inset-right)));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(247, 242, 231, 0.88);
+  box-shadow: 0 4px 16px rgba(16, 46, 51, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  padding: 9px;
+}
+
+.brass-mute-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wave-bar {
+  stroke: var(--pool);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transform-origin: center center;
+}
+
+.brass-mute-btn.is-active .wave-bar--1 {
+  animation: wave-eq 1.1s ease-in-out infinite;
+}
+
+.brass-mute-btn.is-active .wave-bar--2 {
+  animation: wave-eq 0.9s ease-in-out -0.2s infinite;
+}
+
+.brass-mute-btn.is-active .wave-bar--3 {
+  animation: wave-eq 1.2s ease-in-out -0.45s infinite;
+}
+
+.brass-mute-btn.is-active .wave-bar--4 {
+  animation: wave-eq 1.0s ease-in-out -0.15s infinite;
+}
+
+.mute-slash {
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@keyframes wave-eq {
+
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Lotus scroll cue revealed at t=3.2s */
+.scroll-lotus-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  animation: lotus-float 2.8s ease-in-out infinite;
+}
+
+.scroll-lotus-cue svg {
+  width: 24px;
+  height: 24px;
+}
+
+.scroll-lotus-cue span {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--pool);
+  letter-spacing: 0.08em;
+}
+
+@keyframes lotus-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gate-sheen,
+  .gate-mote,
+  .gate-loader svg,
+  .scroll-lotus-cue,
+  .brass-mute-btn.is-active .wave-bar {
+    animation: none;
+  }
+}

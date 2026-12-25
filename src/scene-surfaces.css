@@ -1,0 +1,342 @@
+/* =====================================================================
+   PER-SCENE BACKGROUNDS (120px seamless blends), TYPOGRAPHY,
+   360/390/430 SAFE LAYOUT & PETALS-BEHIND-TEXT STACKING
+   ===================================================================== */
+
+/* No stacking trap on engine-content so fixed PetalField (z-index: 1)
+   floats visibly ABOVE scene backgrounds (auto) and BELOW text (z-index: 2). */
+.engine-content {
+  position: relative;
+  z-index: auto;
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Remove any conflicting fixed global sky */
+.sky-backdrop {
+  display: none !important;
+}
+
+/* Petal field always behind readable text, max 12 petals */
+.petal-field {
+  z-index: 1 !important;
+}
+
+/* Keep symmetrical floating GutterVines cleanly above full-width artwork */
+.gutter-vine {
+  z-index: 16;
+}
+
+.brass-mute-btn {
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, calc(50% - var(--phone-max) / 2 + 16px + env(safe-area-inset-right)));
+  z-index: 50;
+}
+
+/* Safe wrapping & box-sizing inside every scene at 360px, 390px, 430px */
+.s1-title-block,
+.s2-verses,
+.s3-inner,
+.s4-panel,
+.s5-copy-wrap,
+.s6-v3-wrap,
+.s6-plaque-content,
+.s6-countdown-wrap,
+.s6-cal-wrap,
+.s7-header,
+.s7-event-meta,
+.s8-meta,
+.s8-map-arch-frame,
+.s8-maps-btn,
+.s9-inner,
+.s10-niche,
+.s11-closing,
+.s11-tap-hint {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Full-bleed edge-to-edge scenes start strictly flush at left: 0, width: 100% */
+.s7-header,
+.s7-baraat-sticky,
+.s7-feast,
+.s7-vidaai,
+.s10-sticky {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Ensure S1 spans full width cleanly flush at left: 0 */
+.s1-track {
+  margin-left: 0;
+  width: 100%;
+}
+
+.s1-sticky {
+  background: linear-gradient(180deg, #f7f2e7 0%, #f2e4d8 64%, #e9d5cb 100%);
+}
+
+.s1-taj-img,
+.s1-trees img,
+.s1-flowers img {
+  width: 100%;
+  margin-left: 0;
+  max-width: 100%;
+}
+
+/* S1 Hero names & date in Great Vibes / Cormorant Garamond 600 */
+.s1-name {
+  font-family: var(--font-script);
+  font-size: clamp(3.1rem, 14vw, 4.3rem);
+  line-height: 1.08;
+  color: var(--pool);
+}
+
+.s1-date {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.08rem, 4.2vw, 1.28rem);
+  letter-spacing: 0.06em;
+  color: var(--pool);
+}
+
+/* ---- PER-SCENE BACKGROUNDS WITH 120px SOFT BLENDS (ZERO HARD EDGES) ---- */
+
+/* S2: Dawn Blush -> Warm Cream Marble */
+.s2-track {
+  background: linear-gradient(
+    180deg,
+    #e9d5cb 0px,
+    #f3e8de 120px,
+    #f5ece2 100%
+  );
+  color: var(--pool);
+}
+
+/* S3: Warm Cream Marble -> Soft Gold */
+.s3-scene {
+  background: linear-gradient(
+    180deg,
+    #f5ece2 0px,
+    #f6e9ce 120px,
+    #f6e7c4 100%
+  );
+  color: var(--pool);
+}
+
+/* S4: Soft Gold -> Radiant Gold Mist */
+.s4-track {
+  background: linear-gradient(
+    180deg,
+    #f6e7c4 0px,
+    #f5e4bc 120px,
+    #f3e0b6 100%
+  );
+  color: var(--pool);
+}
+
+/* S5: Radiant Gold Mist -> Warm Gold */
+.s5-track {
+  background: linear-gradient(
+    180deg,
+    #f3e0b6 0px,
+    #f6e7c4 120px,
+    #f5e5c2 100%
+  );
+  color: var(--pool);
+}
+
+/* S6: Warm Gold -> Antique Honey Mist */
+.s6-scene {
+  background: linear-gradient(
+    180deg,
+    #f5e5c2 0px,
+    #f6e7c4 120px,
+    #f0dbb5 100%
+  );
+  color: var(--pool);
+}
+
+/* S7 Header & Baraat: Honey Mist -> Soft Amber */
+.s7-wrap {
+  background: linear-gradient(180deg, #f0dbb5 0px, #eed8b1 120px, #edd6ae 100%);
+  color: var(--pool);
+}
+
+.s7-feast {
+  background: linear-gradient(
+    180deg,
+    #edd6ae 0px,
+    #e8cda8 120px,
+    #dbb8a5 100%
+  );
+  color: var(--pool);
+}
+
+/* S7 Vidaai: Warm Apricot -> Rose Dusk -> Dusk Slate (high-contrast marble text) */
+.s7-vidaai {
+  background: linear-gradient(
+    180deg,
+    #dbb8a5 0px,
+    #b87f86 120px,
+    #6b6b73 68%,
+    #4c6268 100%
+  );
+  color: var(--marble);
+}
+
+/* S8 Venue: Dusk Slate -> Deep Pool Teal */
+.s8-scene {
+  background: linear-gradient(
+    180deg,
+    #4c6268 0px,
+    #3c5c63 120px,
+    #254d4e 76%,
+    #1f4a48 100%
+  );
+  color: var(--marble);
+}
+
+.s8-dusk-wash {
+  display: none;
+}
+
+/* S9 Family: Pool Teal -> Moonlight Teal */
+.s9-scene {
+  background: linear-gradient(
+    180deg,
+    #1f4a48 0px,
+    #194041 120px,
+    #102e33 100%
+  );
+  color: var(--marble);
+}
+
+/* S10 Children's Wish: Moonlight -> Deep Night */
+.s10-track {
+  background: linear-gradient(
+    180deg,
+    #102e33 0px,
+    #0e292e 120px,
+    #0c2429 100%
+  );
+  color: var(--marble);
+}
+
+/* S11 Finale: Deep Night -> Midnight Pool */
+.s11-scene {
+  background: linear-gradient(
+    180deg,
+    #0c2429 0px,
+    #0a1f24 120px,
+    #071619 100%
+  );
+  color: var(--marble);
+}
+
+/* ---- REMOVE FIXED-WIDTH OVERFLOW RISKS AT 360px ---- */
+.s2-arch-stage,
+.s4-arch-frame,
+.s5-garland-stage,
+.s6-v3-wrap,
+.s6-plaque,
+.s6-countdown-wrap,
+.s7-feast-stage,
+.s7-vidaai-path,
+.s8-horizon,
+.s8-map-arch-frame,
+.s9-inner,
+.s10-niche,
+.s11-closing {
+  width: 100%;
+  max-width: 312px;
+}
+
+.s6-lotus-grid {
+  width: 100%;
+  max-width: 304px;
+  gap: 4px;
+}
+
+.s6-lotus-art {
+  width: 100%;
+  max-width: 64px;
+}
+
+.s6-lotus-label {
+  font-size: 14px;
+}
+
+.s6-day-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(3.8rem, 17vw, 4.9rem);
+}
+
+.s6-lotus-digit {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.45rem, 6vw, 1.75rem);
+}
+
+/* Ensure S4 bride & groom panels never clip vertically at 360px or 390px */
+.s4-panel {
+  padding: 58px 20px 24px;
+}
+
+.s4-name {
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 10vw, 2.95rem);
+}
+
+.s4-line,
+.s4-residence {
+  font-size: 16px;
+}
+
+/* Prevent S7 Baraat procession from pushing horizontal scroll */
+.s7-baraat-sticky,
+.s7-vidaai,
+.s8-scene,
+.s9-scene,
+.s10-sticky,
+.s11-scene {
+  overflow-x: clip;
+}
+
+/* Keep S10 & S9 & S11 text permanently crisp at high contrast */
+.s9-heading,
+.s10-heading,
+.s11-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.s11-names {
+  font-family: var(--font-script);
+}
+
+/* ---- NO BLANK SCREENS: Keep text visible when scrolling back up ---- */
+.s2-verse-line,
+.s5-copy-wrap,
+.s7-event-meta,
+.s8-meta,
+.s9-host-row,
+.s10-rhyme-line,
+.s11-closing {
+  opacity: 1;
+}
+
+.s1-v1,
+.s1-amp,
+.s1-date {
+  opacity: 1;
+}

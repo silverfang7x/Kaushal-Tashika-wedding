@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Shamsa lozenge divider -->
+  <line pathLength="1" x1="16" y1="16" x2="124" y2="16" stroke="#A8843F" stroke-width="1" stroke-opacity="0.72" />
+  <path pathLength="1" d="M140 8 L148 16 L140 24 L132 16 Z" stroke="#A8843F" stroke-width="1.1" />
+  <path d="M140 12.5 L143.5 16 L140 19.5 L136.5 16 Z" fill="#D9929B" fill-opacity="0.7" />
+  <line pathLength="1" x1="156" y1="16" x2="264" y2="16" stroke="#A8843F" stroke-width="1" stroke-opacity="0.72" />
+</svg>

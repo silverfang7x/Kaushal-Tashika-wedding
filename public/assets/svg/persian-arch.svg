@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pointed four-centred Persian arch (Venue threshold) -->
+  <path
+    data-part="arch-outer"
+    pathLength="1"
+    d="M24 324 L24 148 C24 88, 92 42, 160 18 C228 42, 296 88, 296 148 L296 324"
+    stroke="#A8843F"
+    stroke-width="1.35"
+  />
+  <path
+    data-part="arch-inner"
+    pathLength="1"
+    d="M34 324 L34 152 C34 98, 96 54, 160 32 C224 54, 286 98, 286 152 L286 324"
+    stroke="#A9C4BC"
+    stroke-width="0.95"
+  />
+  <!-- Base threshold hairline -->
+  <line data-part="threshold" pathLength="1" x1="12" y1="324" x2="308" y2="324" stroke="#A8843F" stroke-width="1" />
+</svg>

@@ -1,0 +1,212 @@
+/* =====================================================================
+   S6: V3, CENTRED DATE, FOUR-LOTUS COUNTDOWN & CALENDAR
+   Inside the 9:16 painted inlaid marble plate (plain interior safe box).
+   ===================================================================== */
+
+.s6-scene {
+  position: relative;
+  width: 100%;
+  margin-top: -2px;
+  text-align: center;
+  background-color: #f7f2e7;
+}
+
+/* Plain marble interior inside painted border */
+.s6-safe-box {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 11%;
+  bottom: 11%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2.5cqw;
+  text-align: center;
+}
+
+.s6-v3-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5cqw;
+}
+
+.s6-small-arch {
+  width: 58cqw;
+  max-width: 210px;
+  height: auto;
+  display: block;
+}
+
+.s6-v3 {
+  font-family: var(--font-sanskrit);
+  font-size: max(15px, 4cqw);
+  line-height: 1.72;
+  color: #1f4a48;
+}
+
+/* Centred date (empty box removed) */
+.s6-date-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+}
+
+.s6-day-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: max(54px, 21cqw);
+  line-height: 0.92;
+  color: #a8843f;
+  letter-spacing: 0.03em;
+  will-change: transform, opacity;
+}
+
+.s6-month-year {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: max(22px, 6.8cqw);
+  letter-spacing: 0.1em;
+  color: #1f4a48;
+  will-change: transform, opacity;
+}
+
+.s6-weekday {
+  font-family: var(--font-body);
+  font-size: max(15px, 4.2cqw);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #1f4a48;
+  will-change: transform, opacity;
+}
+
+/* Four opening lotuses countdown */
+.s6-countdown-wrap {
+  width: 100%;
+}
+
+.s6-lotus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2cqw;
+}
+
+.s6-lotus-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqw;
+}
+
+.s6-lotus-art {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.s6-lotus-art svg {
+  width: 13cqw;
+  max-width: 56px;
+  height: auto;
+  display: block;
+}
+
+.s6-lotus-digit {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: max(20px, 6.6cqw);
+  color: #1f4a48;
+  line-height: 1.05;
+  animation: digit-soft-fade 0.45s ease-out;
+}
+
+@keyframes digit-soft-fade {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+.s6-lotus-label {
+  font-family: var(--font-body);
+  font-size: max(15px, 3.6cqw);
+  font-style: italic;
+  color: #1f4a48;
+}
+
+.s6-begun {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: max(18px, 5.4cqw);
+  color: #1f4a48;
+}
+
+/* Add to calendar */
+.s6-cal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.s6-cal-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: max(15px, 3.9cqw);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f4a48;
+  background: transparent;
+  border: 1px solid #a8843f;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.s6-cal-btn:hover,
+.s6-cal-btn:focus-visible {
+  background: #1f4a48;
+  color: #f7f2e7;
+  outline: none;
+}
+
+.s6-cal-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.s6-cal-option {
+  font-family: var(--font-body);
+  font-size: max(15px, 3.8cqw);
+  font-style: italic;
+  color: #1f4a48;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gold-hairline);
+  padding: 2px 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.s6-cal-option:hover {
+  border-bottom-color: #a8843f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s6-lotus-digit {
+    animation: none;
+  }
+}

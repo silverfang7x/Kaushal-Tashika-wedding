@@ -1,0 +1,530 @@
+/* =====================================================================
+   SCENES S9 (FAMILY), S10 (CHILDREN'S WISH), S11 (MOONLIT POND FINALE)
+   ===================================================================== */
+
+/* ---- S9 FAMILY (bright daytime pavilion arch, ivory panel, deep green text) ---- */
+.s9-scene {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  background-color: #f7f2e7;
+}
+
+.s9-safe-box {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 22%;
+  bottom: 20%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s9-ivory-panel {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  padding: 20% 24px 9%;
+  background-color: rgba(247, 242, 231, 0.84);
+  border: 1px solid rgba(168, 132, 63, 0.88);
+  outline: 1px solid rgba(168, 132, 63, 0.58);
+  outline-offset: -6px;
+  border-radius: 180px 180px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+}
+
+.s9-corner {
+  position: absolute;
+  width: 30px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.s9-corner--tl {
+  top: 10px;
+  left: 10px;
+  transform: rotate(-18deg);
+}
+
+.s9-corner--tr {
+  top: 10px;
+  right: 10px;
+  transform: scaleX(-1) rotate(-18deg);
+}
+
+.s9-corner--bl {
+  bottom: -10px;
+  left: -10px;
+}
+
+.s9-corner--br {
+  bottom: -10px;
+  right: -10px;
+  transform: scaleX(-1);
+}
+
+.s9-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(15px, 3.85cqw);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #936d28;
+  line-height: 1.24;
+  padding: 0 12px;
+  text-wrap: balance;
+}
+
+.s9-heading-rule {
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-top: -0.6cqw;
+  margin-bottom: 0.6cqw;
+  background: linear-gradient(90deg, transparent, #a8843f, transparent);
+}
+
+.s9-hosts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.6cqw;
+}
+
+.s9-host-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  will-change: transform, opacity;
+}
+
+.s9-jasmine-bud {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.s9-host-name {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 3.25cqw, 15.5px);
+  font-weight: 400;
+  line-height: 1.38;
+  color: #1f4a48;
+  white-space: nowrap;
+}
+
+.s9-divider {
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0.8cqw 0;
+}
+
+.s9-div-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a8843f);
+}
+
+.s9-div-line:last-child {
+  background: linear-gradient(90deg, #a8843f, transparent);
+}
+
+.s9-div-gem {
+  width: 5px;
+  height: 5px;
+  border: 1px solid #a8843f;
+  transform: rotate(45deg);
+}
+
+.s9-awaiting {
+  font-family: var(--font-body);
+  font-size: max(15px, 3.6cqw);
+  font-weight: 400;
+  line-height: 1.48;
+  color: #1f4a48;
+  text-wrap: balance;
+}
+
+/* ---- S10 CHILDREN'S WISH (compact, unpinned, rhyme + elephant below) ---- */
+.s10-track.s10-compact {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: auto;
+  padding: 56px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.s10-elephant-below {
+  position: relative;
+  z-index: 2;
+  width: clamp(160px, 48vw, 220px);
+  height: auto;
+  display: block;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.s10-sky-kites {
+  position: absolute;
+  top: 12svh;
+  left: 0;
+  right: 0;
+  height: 140px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s10-kite {
+  position: absolute;
+  width: 44px;
+  height: auto;
+  will-change: transform, opacity;
+}
+
+.s10-kite--1 {
+  left: 10%;
+  top: 10px;
+}
+
+.s10-kite--2 {
+  right: 12%;
+  top: 28px;
+}
+
+.s10-niche {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 302px);
+  padding: 34px 24px;
+  border: 1px solid rgba(168, 132, 63, 0.55);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  background: rgba(16, 46, 51, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.s10-heading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.16em;
+  color: #f6e7c4;
+}
+
+.s10-names {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--marble);
+  opacity: 0.88;
+  margin-bottom: 10px;
+}
+
+.s10-rhyme {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.s10-rhyme-line {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.62;
+  color: var(--marble);
+  will-change: transform, opacity;
+}
+
+.s10-elephant-wrap {
+  position: relative;
+  width: 112px;
+  margin-top: 26px;
+  margin-left: auto;
+  margin-right: 12px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.s10-elephant-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.s10-trunk {
+  transform-origin: 82px 46px;
+  will-change: transform;
+}
+
+.s10-trunk-petals {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+}
+
+.s10-trunk-petal {
+  position: absolute;
+  width: 6px;
+  height: 9px;
+  border-radius: 60% 40% 60% 40%;
+  background: var(--lotus);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ---- S11 MOONLIT POND FINALE (clear moon & Taj + ivory closing panel below) ---- */
+.s11-scene {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f7f2e7;
+  text-align: center;
+}
+
+.s11-plate {
+  position: relative;
+  width: 100%;
+}
+
+.s11-edge-feather {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s11-edge-feather--top {
+  top: 0;
+  height: 14%;
+  background: linear-gradient(180deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
+.s11-edge-feather--bottom {
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(0deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
+/* Interactive diya canvas strictly over the pond area (below Taj base ~56%) */
+.s11-pond-interactive {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  bottom: 0;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+}
+
+.s11-diya-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.s11-tap-hint {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-body);
+  font-size: max(14px, 3.5cqw);
+  font-style: italic;
+  color: #f7f2e7;
+  background: rgba(22, 54, 52, 0.86);
+  border: 1px solid rgba(168, 132, 63, 0.82);
+  padding: 6px 16px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(16, 46, 51, 0.28);
+  pointer-events: none;
+}
+
+/* Graceful compact warm ivory closing panel BELOW the pond */
+.s11-closing-ivory {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  padding: 20px 28px 46px;
+  background-color: #f7f2e7;
+  color: #1f4a48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.s11-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a8843f;
+}
+
+.s11-request {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.72;
+  color: #1f4a48;
+  max-width: 310px;
+  text-wrap: balance;
+}
+
+.s11-rule {
+  width: 64px;
+  height: 1px;
+  margin: 6px 0;
+  background: linear-gradient(90deg, transparent, #a8843f, transparent);
+}
+
+.s11-signoff {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #1f4a48;
+}
+
+.s11-names {
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 11vw, 3.2rem);
+  line-height: 1.18;
+  padding: 0.06em 0.2em 0.1em;
+  color: #1f4a48;
+  overflow: visible;
+}
+
+.s11-date {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: #1f4a48;
+}
+
+.s11-replay-btn {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1f4a48;
+  background: transparent;
+  border: 1px solid #a8843f;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.s11-replay-btn:hover,
+.s11-replay-btn:focus-visible {
+  background: #1f4a48;
+  color: #f7f2e7;
+  outline: none;
+}
+
+/* Understated boutique studio signature footer */
+.s11-creator-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin-top: 44px;
+  padding-top: 0;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.s11-creator-rule {
+  width: 64px;
+  height: 1px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, transparent, rgba(168, 132, 63, 0.78), transparent);
+}
+
+.s11-creator-prompt {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #6e624d;
+  line-height: 1.45;
+}
+
+.s11-creator-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.s11-creator-link {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1f4a48;
+  text-decoration: underline;
+  text-decoration-color: rgba(168, 132, 63, 0.65);
+  text-underline-offset: 2px;
+}
+
+.s11-creator-sep {
+  font-size: 11px;
+  color: #a8843f;
+}
+
+@media (max-height: 680px),
+(prefers-reduced-motion: reduce) {
+  .s10-track {
+    height: auto;
+  }
+
+  .s10-sticky {
+    position: relative;
+    height: auto;
+    padding: 56px 20px;
+  }
+
+  .s10-rhyme-line {
+    opacity: 1;
+  }
+}
