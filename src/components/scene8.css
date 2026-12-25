@@ -9,7 +9,7 @@
   position: relative;
   width: 100%;
   height: auto;
-  min-height: 820px;
+  min-height: 940px;
   margin: 0;
   padding: 0;
   display: flex;
@@ -32,17 +32,17 @@
   z-index: 0;
 }
 
-/* Very soft top-down ivory mist behind open-sky venue title */
+/* Very soft top-down ivory mist behind open-sky venue header */
 .s8-sky-scrim {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 30%;
+  height: 36%;
   background: linear-gradient(
     180deg,
-    rgba(247, 242, 231, 0.72) 0%,
-    rgba(247, 242, 231, 0.36) 55%,
+    rgba(247, 242, 231, 0.80) 0%,
+    rgba(247, 242, 231, 0.56) 62%,
     rgba(247, 242, 231, 0) 100%
   );
   pointer-events: none;
@@ -71,47 +71,109 @@
 .s8-zone-top {
   position: relative;
   z-index: 2;
-  padding: 28px 34px 10px;
+  padding: 16px 26px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
 }
 
 .s8-eyebrow {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: max(15px, 3.8vw);
-  letter-spacing: 0.2em;
+  font-size: max(13.5px, 3.4vw);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #1f4a48;
   line-height: 1.2;
 }
 
+.s8-venues-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.s8-venue-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.s8-venue-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 120px;
+  margin: 8px auto 7px;
+}
+
+.s8-venue-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(168, 132, 63, 0.12),
+    rgba(168, 132, 63, 0.65)
+  );
+}
+
+.s8-venue-divider-line:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(168, 132, 63, 0.65),
+    rgba(168, 132, 63, 0.12)
+  );
+}
+
+.s8-venue-divider-diamond {
+  width: 5px;
+  height: 5px;
+  background: #a8843f;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.s8-event-label {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: #8f6d2e;
+  margin-bottom: 10px;
+}
+
 .s8-venue-name {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.65rem, 11.8vw, 3.35rem);
+  font-size: clamp(2.125rem, 9.5vw, 2.75rem);
   letter-spacing: 0.01em;
-  line-height: 1.08;
-  padding: 0.04em 0.16em 0.06em;
+  line-height: 1.12;
+  padding: 0.04em 0.14em 0.04em;
   color: #1f4a48;
 }
 
 .s8-address {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.48;
+  line-height: 1.45;
   color: #1f4a48;
-  max-width: 296px;
+  max-width: 82%;
+  margin-inline: auto;
   text-wrap: balance;
 }
 
 /* 2. MIDDLE ZONE — Keeps Taj Mahal completely unobstructed */
 .s8-zone-middle {
   flex: 1 1 auto;
-  min-height: 180px;
+  min-height: 210px;
   pointer-events: none;
 }
 

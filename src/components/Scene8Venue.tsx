@@ -56,8 +56,22 @@ export function Scene8Venue() {
       {/* 1. TOP ZONE — Open sky above the Taj Mahal dome */}
       <header className="s8-zone-top">
         <p className="s8-eyebrow">{CONTENT.venue.heading}</p>
-        <h2 className="s8-venue-name">{CONTENT.venue.name}</h2>
-        <p className="s8-address">{CONTENT.venue.address}</p>
+        <div className="s8-venues-stack">
+          {CONTENT.venue.locations.map((loc, i) => (
+            <div key={loc.name} className="s8-venue-block">
+              {i > 0 && (
+                <div className="s8-venue-divider" aria-hidden="true">
+                  <span className="s8-venue-divider-line" />
+                  <span className="s8-venue-divider-diamond" />
+                  <span className="s8-venue-divider-line" />
+                </div>
+              )}
+              <p className="s8-event-label">{loc.label}</p>
+              <h2 className="s8-venue-name">{loc.name}</h2>
+              <p className="s8-address">{loc.address}</p>
+            </div>
+          ))}
+        </div>
       </header>
 
       {/* 2. MIDDLE ZONE — Unobstructed Taj Mahal dome, minarets & facade */}

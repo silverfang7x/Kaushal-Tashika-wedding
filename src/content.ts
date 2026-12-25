@@ -60,9 +60,22 @@ export const CONTENT = {
     ],
   },
   venue: {
-    heading: 'VENUE',
+    heading: 'VENUES',
     name: 'Taj Khema',
     address: 'Near Taj Mahal, Dharmapuri Forest Colony, Tajganj, Agra',
+    locations: [
+      {
+        label: 'Sangeet',
+        name: 'Pyramid Hotel',
+        address:
+          'Fatehabad Rd, near Bikanerwala (opposite ITC Mughal), Tajganj, Agra, Uttar Pradesh 282001',
+      },
+      {
+        label: 'Wedding',
+        name: 'Taj Khema',
+        address: 'Near Taj Mahal, Dharmapuri Forest Colony, Tajganj, Agra',
+      },
+    ],
     parkingHeading: 'ARRIVAL & PARKING',
     parkingSteps: [
       {
